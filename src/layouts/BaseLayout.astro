@@ -18,7 +18,7 @@ const {
   description,
   canonicalPath = Astro.url.pathname,
   noindex = false,
-  imagePath = '/favicon.svg',
+  imagePath = '/og-image.png',
   imageAlt = 'NAMIKO Japanese Name Generator brand emblem',
   structuredData,
 } = Astro.props;
@@ -44,8 +44,12 @@ const ldJsonList = Array.isArray(structuredData)
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="sitemap" href="/sitemap-index.xml" />
 
+    <!-- Favicons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#171717" />
 
     <!-- Open Graph -->
     <meta property="og:site_name" content="NAMIKO" />
@@ -56,9 +60,11 @@ const ldJsonList = Array.isArray(structuredData)
     <meta property="og:locale" content="en_US" />
     <meta property="og:image" content={imageUrl} />
     <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <!-- Twitter -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
