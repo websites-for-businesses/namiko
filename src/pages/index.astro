@@ -81,19 +81,6 @@ const webAppSchema = {
             Discover your Japanese name with NAMIKO. Generate random female, male, and unisex Japanese names with verified Kanji, exact Hiragana readings, English meanings, and spoken audio pronunciation.
           </p>
         </div>
-
-        <div class="shrink-0">
-          <a
-            href="#japanese-names-guide"
-            id="hero-guide-btn"
-            class="inline-flex h-10 items-center gap-2 rounded-full border border-hairline bg-canvas-elevated px-4 text-sm font-medium text-ink hover:bg-hairline-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-link whisper-shadow"
-          >
-            <span>Japanese Names Guide</span>
-            <svg class="h-4 w-4 text-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M12 5v14M5 12l7 7 7-7" />
-            </svg>
-          </a>
-        </div>
       </div>
 
       <div class="mt-8">
@@ -427,7 +414,6 @@ const webAppSchema = {
       var guideBtn = document.getElementById('guide-toggle-btn');
       var guidePanel = document.getElementById('japanese-names-guide-panel');
       var guideIcon = document.getElementById('guide-toggle-icon');
-      var heroGuideBtn = document.getElementById('hero-guide-btn');
 
       function setGuideOpen(open) {
         if (!guideBtn || !guidePanel) return;
@@ -445,10 +431,8 @@ const webAppSchema = {
         });
       }
 
-      if (heroGuideBtn) {
-        heroGuideBtn.addEventListener('click', function () {
-          setGuideOpen(true);
-        });
+      if (window.location.hash === '#japanese-names-guide') {
+        setGuideOpen(true);
       }
 
       var toggleAllBtn = document.getElementById('faq-toggle-all');

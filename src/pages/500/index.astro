@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="500 Internal Server Error | NAMIKO"
+  description="Something went wrong on the NAMIKO server. Return to the Japanese name generator homepage and try again."
+  canonicalPath="/500/"
+  noindex={true}
+>
+  <section class="mx-auto flex min-h-[60vh] max-w-[820px] flex-col items-start justify-center gap-5 px-4 py-14 sm:px-6 sm:py-20">
+    <p class="font-mono text-xs font-medium uppercase tracking-wider text-mute">Error 500</p>
+    <h1 class="text-4xl font-semibold tracking-[-0.04em] text-ink sm:text-5xl sm:leading-[1.05]">
+      Internal Server Error
+    </h1>
+    <p class="max-w-xl text-base leading-relaxed text-body sm:text-lg">
+      Something went wrong on our side, and we are sorry for the trouble. Please wait a moment and try again, or return to the homepage to keep exploring names.
+    </p>
+    <a
+      href="/"
+      class="mt-2 inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-medium text-on-primary hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-link whisper-shadow"
+    >
+      Back to homepage
+    </a>
+  </section>
+</BaseLayout>

@@ -7,6 +7,7 @@ interface Props {
   title: string;
   description: string;
   canonicalPath?: string;
+  noindex?: boolean;
   imagePath?: string;
   imageAlt?: string;
   structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
@@ -16,6 +17,7 @@ const {
   title,
   description,
   canonicalPath = Astro.url.pathname,
+  noindex = false,
   imagePath = '/favicon.svg',
   imageAlt = 'NAMIKO Japanese Name Generator brand emblem',
   structuredData,
@@ -39,6 +41,7 @@ const ldJsonList = Array.isArray(structuredData)
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

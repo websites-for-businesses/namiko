@@ -6,11 +6,13 @@ const navLinks = [
   { href: '/japanese-name-converter/', label: 'Converter' },
   { href: '/fantasy-japanese-name-generator/', label: 'Fantasy' },
   { href: '/japanese-name-meanings/', label: 'Meanings' },
+  { href: '/#japanese-names-guide', label: 'Japanese Names Guide', isGuide: true },
   { href: '/favorites/', label: 'Favorites', isFavorites: true },
 ];
 
 const isActive = (href: string) => {
   if (href === '/') return pathname === '/';
+  if (href.startsWith('/#')) return false;
   return pathname.startsWith(href);
 };
 ---
@@ -37,6 +39,7 @@ const isActive = (href: string) => {
       {navLinks.map((link) => (
         <a
           href={link.href}
+          data-guide-nav-link={link.isGuide ? 'true' : undefined}
           aria-current={isActive(link.href) ? 'page' : undefined}
           class={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-link ${
             isActive(link.href)
@@ -157,6 +160,7 @@ const isActive = (href: string) => {
       {navLinks.map((link) => (
         <a
           href={link.href}
+          data-guide-nav-link={link.isGuide ? 'true' : undefined}
           aria-current={isActive(link.href) ? 'page' : undefined}
           class={`flex items-center justify-between rounded-[6px] px-3 py-2.5 text-sm font-medium ${
             isActive(link.href)
@@ -201,6 +205,31 @@ const isActive = (href: string) => {
         menuBtn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
       });
     }
+
+    var guideLinks = document.querySelectorAll('[data-guide-nav-link]');
+    guideLinks.forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        var guideSection = document.getElementById('japanese-names-guide');
+        if (!guideSection) return;
+        e.preventDefault();
+        if (drawer && menuBtn && !drawer.classList.contains('hidden')) {
+          drawer.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+        var guideBtn = document.getElementById('guide-toggle-btn');
+        var guidePanel = document.getElementById('japanese-names-guide-panel');
+        var guideIcon = document.getElementById('guide-toggle-icon');
+        if (guideBtn && guidePanel) {
+          guideBtn.setAttribute('aria-expanded', 'true');
+          guidePanel.hidden = false;
+          if (guideIcon) guideIcon.style.transform = 'rotate(180deg)';
+        }
+        guideSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (history && history.replaceState) {
+          history.replaceState(null, '', '#japanese-names-guide');
+        }
+      });
+    });
 
     function updateBadges() {
       try {
