@@ -10,7 +10,7 @@ export default defineConfig({
   integrations: [
     preact(),
     sitemap({
-      filter: (page) => !/\/(400|500)\/$/.test(page),
+      filter: (page) => !/^\/404\/?$/.test(page),
     }),
   ],
   vite: {

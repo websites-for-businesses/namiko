@@ -1,20 +1,20 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="400 Bad Request | NAMIKO"
-  description="The request could not be understood. Return to the NAMIKO Japanese name generator homepage."
-  canonicalPath="/400/"
+  title="404 Not Found | NAMIKO"
+  description="The page you are looking for could not be found. Return to the NAMIKO Japanese name generator homepage."
+  canonicalPath="/404/"
   noindex={true}
 >
   <section class="mx-auto flex min-h-[60vh] max-w-[820px] flex-col items-start justify-center gap-5 px-4 py-14 sm:px-6 sm:py-20">
-    <p class="font-mono text-xs font-medium uppercase tracking-wider text-mute">Error 400</p>
+    <p class="font-mono text-xs font-medium uppercase tracking-wider text-mute">Error 404</p>
     <h1 class="text-4xl font-semibold tracking-[-0.04em] text-ink sm:text-5xl sm:leading-[1.05]">
-      Bad Request
+      Page not found
     </h1>
     <p class="max-w-xl text-base leading-relaxed text-body sm:text-lg">
-      The request couldn&rsquo;t be understood. Please check the address and try again, or start over from the homepage.
+      The page you are looking for could not be found. Please check the address and try again, or start over from the homepage.
     </p>
     <a
       href="/"
