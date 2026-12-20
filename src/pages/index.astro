@@ -61,24 +61,39 @@ const webAppSchema = {
 ---
 
 <BaseLayout
-  title="Japanese Name Generator with Meanings & Pronunciation | NAMIKO"
-  description="Discover your Japanese name with NAMIKO. Generate authentic female, male, and unisex Japanese names with Kanji, Hiragana readings, Romaji, English meanings, and Japanese audio pronunciation."
+  title="Japanese Name Generator with Meanings & Audio | NAMIKO"
+  description="Free Japanese name generator with meanings and audio. Generate random female, male, and unisex Japanese names with authentic Kanji, Hiragana, and Romaji."
   canonicalPath="/"
   structuredData={[webAppSchema, faqSchema]}
 >
   <!-- Hero + Immediately Visible Generator -->
   <section class="hero-mesh border-b border-hairline">
     <div class="mx-auto max-w-[1200px] px-4 pt-10 pb-14 sm:px-6 sm:pt-14 sm:pb-16">
-      <div class="max-w-2xl">
-        <p class="font-mono text-xs font-medium uppercase tracking-wider text-mute">
-          NAMIKO · 日本の名前
-        </p>
-        <h1 class="mt-3 text-4xl font-semibold tracking-[-0.04em] text-ink sm:text-5xl sm:leading-[1.05]">
-          Discover Your Japanese Name.
-        </h1>
-        <p class="mt-4 text-base leading-relaxed text-body sm:text-lg">
-          An authentic Japanese name generator built around verified Kanji, exact Hiragana readings, English meanings, and spoken Japanese pronunciation.
-        </p>
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs font-medium uppercase tracking-wider text-mute">
+            NAMIKO · 日本の名前
+          </p>
+          <h1 class="mt-3 text-4xl font-semibold tracking-[-0.04em] text-ink sm:text-5xl sm:leading-[1.05]">
+            Japanese Name Generator
+          </h1>
+          <p class="mt-4 text-base leading-relaxed text-body sm:text-lg">
+            Discover your Japanese name with NAMIKO. Generate random female, male, and unisex Japanese names with verified Kanji, exact Hiragana readings, English meanings, and spoken audio pronunciation.
+          </p>
+        </div>
+
+        <div class="shrink-0">
+          <a
+            href="#japanese-names-guide"
+            id="hero-guide-btn"
+            class="inline-flex h-10 items-center gap-2 rounded-full border border-hairline bg-canvas-elevated px-4 text-sm font-medium text-ink hover:bg-hairline-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-link whisper-shadow"
+          >
+            <span>Japanese Names Guide</span>
+            <svg class="h-4 w-4 text-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 5v14M5 12l7 7 7-7" />
+            </svg>
+          </a>
+        </div>
       </div>
 
       <div class="mt-8">
@@ -224,53 +239,121 @@ const webAppSchema = {
     </div>
   </section>
 
-  <!-- Educational Content -->
-  <section class="border-b border-hairline bg-canvas">
-    <div class="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 sm:py-20">
-      <div class="max-w-3xl space-y-10">
-        <div>
-          <p class="font-mono text-xs font-medium uppercase tracking-wider text-mute">
-            Japanese Naming Guide
-          </p>
-          <h2 class="mt-2 text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-3xl">
-            Understanding Japanese names, scripts, and traditions
+  <!-- Collapsible Japanese Names Guide (800-1200 words, collapsed by default, crawlable in HTML) -->
+  <section id="japanese-names-guide" class="border-b border-hairline bg-canvas scroll-mt-20">
+    <div class="mx-auto max-w-[1200px] px-4 py-14 sm:px-6 sm:py-16">
+      <div class="max-w-3xl">
+        <p class="font-mono text-xs font-medium uppercase tracking-wider text-mute">
+          Complete Reference
+        </p>
+        <div class="mt-2 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <h2 class="text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-3xl">
+            Japanese Names Guide: Meanings, Scripts, and Naming Traditions
           </h2>
         </div>
 
-        <div class="space-y-3">
-          <h3 class="text-xl font-semibold tracking-tight text-ink">
-            How Japanese names work
-          </h3>
-          <p class="text-base leading-relaxed text-body">
-            A standard Japanese name consists of two parts: a family name (<em>myoji</em> or <em>sei</em>) followed by a given name (<em>namae</em>). Unlike Western naming conventions, Japan places the family name first in everyday life, official documents, and formal introductions. Japanese people do not typically have middle names.
-          </p>
-        </div>
+        <div class="mt-5 rounded-[12px] border border-hairline bg-canvas-elevated whisper-shadow">
+          <button
+            type="button"
+            id="guide-toggle-btn"
+            aria-expanded="false"
+            aria-controls="japanese-names-guide-panel"
+            class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-base font-semibold text-ink hover:text-link focus:outline-none focus-visible:ring-2 focus-visible:ring-link rounded-[12px] cursor-pointer"
+          >
+            <span>Read the Japanese Names Guide (how names, Kanji, and meanings work)</span>
+            <svg
+              id="guide-toggle-icon"
+              class="h-4 w-4 shrink-0 text-mute transition-transform duration-150"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
 
-        <div class="space-y-3">
-          <h3 class="text-xl font-semibold tracking-tight text-ink">
-            Kanji, Hiragana, and Romaji explained
-          </h3>
-          <p class="text-base leading-relaxed text-body">
-            Most Japanese names are written in <strong>Kanji</strong>—characters that convey specific meanings such as <em>sakura</em> (cherry blossom, 桜) or <em>hikaru</em> (light, 光). Because a single Kanji can have multiple readings (including special name readings called <em>nanori</em>), <strong>Hiragana</strong> is used to show the exact intended pronunciation. <strong>Romaji</strong> renders those Japanese sounds in the Latin alphabet so English speakers can read them easily.
-          </p>
-        </div>
+          <div
+            id="japanese-names-guide-panel"
+            hidden
+            class="border-t border-hairline px-5 py-6 sm:px-6 space-y-6 text-sm sm:text-base leading-relaxed text-body"
+          >
+            <div class="space-y-2.5">
+              <h3 class="text-lg font-semibold text-ink">What a Japanese Name Generator Does</h3>
+              <p>
+                A Japanese name generator helps writers, language learners, gamers, and curious visitors discover authentic Japanese names without needing to read Japanese first. Instead of pulling random syllables or combining unrelated characters, a reliable Japanese name generator with meanings pairs each name’s Kanji spelling with its verified phonetic reading, Hepburn Romaji, and an accurate English explanation. On NAMIKO, you can use our random Japanese name generator to explore real given names, traditional family surnames, or complete full names in seconds—complete with browser-based Japanese audio pronunciation.
+              </p>
+            </div>
 
-        <div class="space-y-3">
-          <h3 class="text-xl font-semibold tracking-tight text-ink">
-            How Japanese names are selected
-          </h3>
-          <p class="text-base leading-relaxed text-body">
-            Parents in Japan often choose names by balancing three elements: the visual meaning of the Kanji characters, the sound and rhythm when spoken aloud, and traditional stroke-count harmony (<em>seimei handan</em>). Seasonal imagery—such as spring blossoms, autumn maple leaves, or bright sunlight—remains one of the most enduring inspirations.
-          </p>
-        </div>
+            <div class="space-y-2.5">
+              <h3 class="text-lg font-semibold text-ink">How Japanese Names Work: First Names, Surnames, and Full Names</h3>
+              <p>
+                In Japan, names follow a surname-first structure. A full name consists of a family name (<em>myoji</em> or <em>sei</em>) followed by a given name (<em>namae</em>)—for example, <strong>Sato Yui</strong> (佐藤 結衣) or <strong>Tanaka Haruto</strong> (田中 陽翔). Unlike Western naming conventions, Japanese names do not normally include middle names. When English speakers reverse the order to "Given Name + Surname," it is usually only for international contexts. NAMIKO displays full names in authentic surname-first order and labels each part so you can easily tell the family name apart from the given name.
+              </p>
+              <p>
+                Japanese surnames frequently come from geography, nature, and historical clans—such as <em>Yamamoto</em> (base of the mountain), <em>Kobayashi</em> (small forest), or <em>Shimizu</em> (clear water). Given names, on the other hand, are chosen individually by parents to express hopes, seasonal imagery, or personal virtues.
+              </p>
+            </div>
 
-        <div class="space-y-3">
-          <h3 class="text-xl font-semibold tracking-tight text-ink">
-            Traditional vs. modern Japanese names
-          </h3>
-          <p class="text-base leading-relaxed text-body">
-            Traditional female names often end in <em>-ko</em> (子, child) or <em>-mi</em> (美, beauty), while traditional male names frequently use endings like <em>-ro</em> (郎, son) or <em>-hiko</em> (彦). Modern Japanese names tend to favor shorter, open-vowel sounds, single-Kanji nature names like <em>Ren</em> (蓮) or <em>Rin</em> (凛), and gender-neutral choices such as <em>Aoi</em> (葵) or <em>Hinata</em> (陽向).
-          </p>
+            <div class="space-y-2.5">
+              <h3 class="text-lg font-semibold text-ink">Female, Male, and Unisex Japanese Names</h3>
+              <p>
+                Whether you are using a female Japanese name generator or a male Japanese name generator, you will notice clear sound and character patterns. Traditional female Japanese names often end in <em>-ko</em> (子, child) or <em>-mi</em> (美, beauty), while contemporary female favorites lean toward soft vowel endings or botanical imagery such as <em>Sakura</em> (桜, cherry blossom), <em>Himari</em> (陽葵, sunny hollyhock), and <em>Yui</em> (結衣).
+              </p>
+              <p>
+                For a Japanese name generator male search, classic masculine endings include <em>-ro</em> (郎, son), <em>-ta</em> (太, robust), or <em>-to</em> (翔/斗), seen in names like <em>Ichiro</em> (一郎), <em>Sota</em> (颯太), and <em>Haruto</em> (陽翔). At the same time, many modern Japanese names are naturally unisex. Names such as <em>Aoi</em> (葵, hollyhock), <em>Sora</em> (空, open sky), <em>Hinata</em> (陽向, sunny place), and <em>Hikaru</em> (光, light) are widely given to people of any gender.
+              </p>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-lg font-semibold text-ink">Traditional, Modern, Popular, and Unique Styles</h3>
+              <p>
+                Japanese naming trends evolve across generations. Traditional names honor long-standing family values, historical heritage, and classic Kanji pairings. Modern names tend to favor shorter, open-vowel sounds, single-character nature names like <em>Ren</em> (蓮, lotus) or <em>Rin</em> (凛, dignified), and streamlined typography. Popular names reflect recent favorites across Japan, while rare and unique names highlight less common Kanji combinations or poetic seasonal references that still follow genuine Japanese naming rules.
+              </p>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-lg font-semibold text-ink">Kanji, Hiragana, Katakana, and Romaji Explained</h3>
+              <p>
+                Understanding the four writing systems you will see across NAMIKO makes every result much clearer:
+              </p>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong>Kanji (漢字):</strong> Logographic characters that carry the core meaning of a Japanese name. Because one Kanji can have multiple pronunciations—including specialized name readings called <em>nanori</em>—the Kanji alone does not always tell you how a name is spoken.</li>
+                <li><strong>Hiragana (ひらがな):</strong> A phonetic syllabary used to write the exact intended reading of a Kanji name. NAMIKO passes this verified Hiragana reading to your browser’s speech engine for accurate pronunciation.</li>
+                <li><strong>Katakana (カタカナ):</strong> A second phonetic syllabary used primarily for foreign names and loanwords. If you want to see how your English name is written in Japanese, use our <a href="/japanese-name-converter/" class="text-link hover:underline">Japanese Name Converter</a>.</li>
+                <li><strong>Romaji:</strong> Latin-alphabet spelling (Hepburn romanization) that helps English speakers read and pronounce Japanese sounds.</li>
+              </ul>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-lg font-semibold text-ink">How Name Meanings Relate to Kanji</h3>
+              <p>
+                In Japanese, a name’s meaning comes from its specific Kanji characters rather than its sound alone. Two people can share the exact same pronunciation—such as <em>Haruto</em> or <em>Akari</em>—while having completely different meanings depending on which Kanji their parents selected. That is why a trustworthy Japanese name generator with meanings must always tie every English definition to an explicit Kanji spelling. If you already have a name in mind and want to inspect its characters or phonetic equivalent, try the <a href="/japanese-name-meanings/" class="text-link hover:underline">Japanese Name Meaning Finder</a>.
+              </p>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-lg font-semibold text-ink">How to Use NAMIKO to Generate Random Japanese Names with Meanings</h3>
+              <p>
+                Using NAMIKO takes only a few seconds. At the top of this page, choose <strong>Female</strong>, <strong>Male</strong>, or <strong>Unisex</strong>, pick whether you want a <strong>First</strong> name, <strong>Last</strong> name, or <strong>Full</strong> name, and select a naming style and length. Choose 1, 5, or 10 results and click <strong>Generate Names</strong>. On any card, you can click <strong>Listen</strong> to hear the Japanese pronunciation, <strong>Copy</strong> to copy the formatted text, or click the heart icon to save it to your <a href="/favorites/" class="text-link hover:underline">Favorites</a> list in your browser.
+              </p>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-lg font-semibold text-ink">Authentic Japanese Names vs. Fantasy &amp; Fictional Names</h3>
+              <p>
+                Real-world Japanese names follow established linguistic and cultural conventions, whereas anime, video games, and fantasy novels often blend Japanese-inspired sounds with dramatic titles or Katakana motifs. NAMIKO keeps these two worlds strictly separate. When you want realistic names for cultural learning or grounded characters, stay on the main generator. When you are building a sci-fi pilot, mystic, or RPG hero, visit our <a href="/fantasy-japanese-name-generator/" class="text-link hover:underline">Fantasy Japanese Name Generator</a>, where fictional creations are clearly labeled.
+              </p>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-lg font-semibold text-ink">Common Questions About Japanese Names</h3>
+              <p>
+                Visitors often ask whether English names have direct Kanji translations. They do not—foreign names are written phonetically in Katakana, and any Kanji versions are creative <em>ateji</em> approximations. Another common question is whether you need an account to save names on NAMIKO: you do not. All saved favorites and theme preferences stay privately in your browser’s local storage, and you can export them anytime as JSON or CSV.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -341,6 +424,33 @@ const webAppSchema = {
 
   <script is:inline>
     (function () {
+      var guideBtn = document.getElementById('guide-toggle-btn');
+      var guidePanel = document.getElementById('japanese-names-guide-panel');
+      var guideIcon = document.getElementById('guide-toggle-icon');
+      var heroGuideBtn = document.getElementById('hero-guide-btn');
+
+      function setGuideOpen(open) {
+        if (!guideBtn || !guidePanel) return;
+        guideBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        guidePanel.hidden = !open;
+        if (guideIcon) {
+          guideIcon.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+      }
+
+      if (guideBtn && guidePanel) {
+        guideBtn.addEventListener('click', function () {
+          var isOpen = guideBtn.getAttribute('aria-expanded') === 'true';
+          setGuideOpen(!isOpen);
+        });
+      }
+
+      if (heroGuideBtn) {
+        heroGuideBtn.addEventListener('click', function () {
+          setGuideOpen(true);
+        });
+      }
+
       var toggleAllBtn = document.getElementById('faq-toggle-all');
       var triggers = Array.prototype.slice.call(document.querySelectorAll('[data-faq-trigger]'));
       if (!toggleAllBtn || triggers.length === 0) return;

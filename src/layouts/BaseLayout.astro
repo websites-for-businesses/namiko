@@ -7,6 +7,8 @@ interface Props {
   title: string;
   description: string;
   canonicalPath?: string;
+  imagePath?: string;
+  imageAlt?: string;
   structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
@@ -14,11 +16,14 @@ const {
   title,
   description,
   canonicalPath = Astro.url.pathname,
+  imagePath = '/favicon.svg',
+  imageAlt = 'NAMIKO Japanese Name Generator brand emblem',
   structuredData,
 } = Astro.props;
 
 const siteOrigin = 'https://namiko.com';
 const canonicalUrl = new URL(canonicalPath, siteOrigin).toString();
+const imageUrl = new URL(imagePath, siteOrigin).toString();
 const ldJsonList = Array.isArray(structuredData)
   ? structuredData
   : structuredData
@@ -46,11 +51,14 @@ const ldJsonList = Array.isArray(structuredData)
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={imageAlt} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
 
     <!-- Fonts: Geist, Geist Mono, and Noto Sans JP -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
