@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NameConverter from '../components/NameConverter';
+---
+
+<BaseLayout
+  title="Japanese Name Converter — English to Katakana & Hiragana | NAMIKO"
+  description="Convert your English name into Japanese Katakana and Hiragana with Romaji pronunciation, audio playback, and optional creative Ateji inspiration."
+  canonicalPath="/japanese-name-converter/"
+>
+  <section class="hero-mesh border-b border-hairline">
+    <div class="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16">
+      <div class="max-w-2xl">
+        <p class="font-mono text-xs font-medium uppercase tracking-wider text-mute">
+          NAMIKO · カタカナ変換
+        </p>
+        <h1 class="mt-3 text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">
+          Japanese Name Converter
+        </h1>
+        <p class="mt-3 text-base leading-relaxed text-body">
+          See how your English name is written and pronounced in Japanese using Katakana—the official script used for foreign names in Japan.
+        </p>
+      </div>
+
+      <div class="mt-8">
+        <NameConverter client:load />
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-canvas">
+    <div class="mx-auto max-w-[1200px] px-4 py-14 sm:px-6">
+      <div class="max-w-3xl space-y-6">
+        <h2 class="text-xl font-semibold tracking-tight text-ink">
+          Why are English names written in Katakana?
+        </h2>
+        <p class="text-sm leading-relaxed text-body">
+          In Japanese, foreign names, loanwords, and international terms are normally written in <strong>Katakana</strong> (カタカナ), a phonetic syllabary. Because English and Japanese have different sound systems, foreign names are adapted to Japanese syllables—for example, <em>Michael</em> becomes <em>Maikeru</em> (マイケル) and <em>Sarah</em> becomes <em>Sara</em> (サラ).
+        </p>
+        <p class="text-sm leading-relaxed text-body">
+          English names do not have direct, official Kanji translations. While some people enjoy creating <em>ateji</em> (Kanji chosen purely for their phonetic sounds), Katakana is the standard and respectful way to write non-Japanese names in Japan.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

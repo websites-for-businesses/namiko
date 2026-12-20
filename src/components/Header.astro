@@ -1,0 +1,228 @@
+---
+const pathname = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/', label: 'Generator' },
+  { href: '/japanese-name-converter/', label: 'Converter' },
+  { href: '/fantasy-japanese-name-generator/', label: 'Fantasy' },
+  { href: '/japanese-name-meanings/', label: 'Meanings' },
+  { href: '/favorites/', label: 'Favorites', isFavorites: true },
+];
+
+const isActive = (href: string) => {
+  if (href === '/') return pathname === '/';
+  return pathname.startsWith(href);
+};
+---
+
+<header class="sticky top-0 z-40 border-b border-hairline bg-canvas/90 backdrop-blur-md">
+  <div class="mx-auto flex max-w-[1200px] items-center justify-between px-4 py-3 sm:px-6">
+    <!-- Logo -->
+    <a
+      href="/"
+      class="flex items-center gap-2.5 text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-link rounded-[6px]"
+      aria-label="NAMIKO Home"
+    >
+      <span
+        class="flex h-7 w-7 items-center justify-center rounded-[6px] bg-primary text-on-primary font-jp text-sm font-semibold"
+        aria-hidden="true"
+      >
+        名
+      </span>
+      <span class="text-base font-semibold tracking-tight text-ink">NAMIKO</span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          aria-current={isActive(link.href) ? 'page' : undefined}
+          class={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-link ${
+            isActive(link.href)
+              ? 'bg-hairline-soft text-ink'
+              : 'text-body hover:text-ink hover:bg-hairline-soft/60'
+          }`}
+        >
+          <span>{link.label}</span>
+          {link.isFavorites && (
+            <span
+              data-favorites-badge
+              class="hidden min-w-[18px] items-center justify-center rounded-full bg-primary px-1.5 py-0.5 font-mono text-[10px] font-medium leading-none text-on-primary"
+            >
+              0
+            </span>
+          )}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Right Controls -->
+    <div class="flex items-center gap-2">
+      <!-- Mobile Favorites Button -->
+      <a
+        href="/favorites/"
+        aria-label="View saved favorites"
+        class="relative inline-flex h-9 w-9 items-center justify-center rounded-[6px] border border-hairline bg-canvas-elevated text-ink hover:bg-hairline-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-link md:hidden"
+      >
+        <svg
+          class="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+        </svg>
+        <span
+          data-favorites-badge
+          class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] items-center justify-center rounded-full bg-primary px-1 py-0.5 font-mono text-[10px] font-medium leading-none text-on-primary"
+        >
+          0
+        </span>
+      </a>
+
+      <button
+        type="button"
+        id="theme-toggle"
+        aria-label="Toggle color theme"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-[6px] border border-hairline bg-canvas-elevated text-ink hover:bg-hairline-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-link cursor-pointer"
+      >
+        <!-- Sun (shown in dark mode) -->
+        <svg
+          class="hidden h-4 w-4 dark:block"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+        <!-- Moon (shown in light mode) -->
+        <svg
+          class="block h-4 w-4 dark:hidden"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+      </button>
+
+      <!-- Mobile Menu Button -->
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-[6px] border border-hairline bg-canvas-elevated text-ink hover:bg-hairline-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-link md:hidden cursor-pointer"
+      >
+        <svg
+          class="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="4" x2="20" y1="7" y2="7" />
+          <line x1="4" x2="20" y1="12" y2="12" />
+          <line x1="4" x2="20" y1="17" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Nav Drawer -->
+  <nav
+    id="mobile-nav-drawer"
+    aria-label="Mobile navigation"
+    class="hidden border-t border-hairline bg-canvas px-4 py-3 md:hidden"
+  >
+    <div class="flex flex-col gap-1">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          aria-current={isActive(link.href) ? 'page' : undefined}
+          class={`flex items-center justify-between rounded-[6px] px-3 py-2.5 text-sm font-medium ${
+            isActive(link.href)
+              ? 'bg-hairline-soft text-ink'
+              : 'text-body hover:bg-hairline-soft/60 hover:text-ink'
+          }`}
+        >
+          <span>{link.label}</span>
+          {link.isFavorites && (
+            <span
+              data-favorites-badge
+              class="hidden min-w-[20px] items-center justify-center rounded-full bg-primary px-1.5 py-0.5 font-mono text-[11px] font-medium leading-none text-on-primary"
+            >
+              0
+            </span>
+          )}
+        </a>
+      ))}
+    </div>
+  </nav>
+</header>
+
+<script is:inline>
+  (function () {
+    var themeBtn = document.getElementById('theme-toggle');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', function () {
+        var root = document.documentElement;
+        var isDark = root.classList.toggle('dark');
+        try {
+          localStorage.setItem('namiko_theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      });
+    }
+
+    var menuBtn = document.getElementById('mobile-menu-btn');
+    var drawer = document.getElementById('mobile-nav-drawer');
+    if (menuBtn && drawer) {
+      menuBtn.addEventListener('click', function () {
+        var isOpen = !drawer.classList.contains('hidden');
+        drawer.classList.toggle('hidden', isOpen);
+        menuBtn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+      });
+    }
+
+    function updateBadges() {
+      try {
+        var raw = localStorage.getItem('namiko_favorites_v1');
+        var list = raw ? JSON.parse(raw) : [];
+        var count = Array.isArray(list) ? list.length : 0;
+        var badges = document.querySelectorAll('[data-favorites-badge]');
+        badges.forEach(function (el) {
+          el.textContent = String(count);
+          if (count > 0) {
+            el.classList.remove('hidden');
+            el.classList.add('inline-flex');
+          } else {
+            el.classList.add('hidden');
+            el.classList.remove('inline-flex');
+          }
+        });
+      } catch (e) {}
+    }
+
+    updateBadges();
+    window.addEventListener('namiko:favorites-changed', updateBadges);
+    window.addEventListener('storage', updateBadges);
+  })();
+</script>

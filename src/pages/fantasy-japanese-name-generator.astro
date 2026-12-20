@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FantasyGenerator from '../components/FantasyGenerator';
+---
+
+<BaseLayout
+  title="Fantasy Japanese Name Generator for Anime, Games & Fiction | NAMIKO"
+  description="Generate Japanese-inspired fantasy names for anime characters, RPGs, novels, and fictional worlds. Filter by archetype, style, gender, and length."
+  canonicalPath="/fantasy-japanese-name-generator/"
+>
+  <section class="hero-mesh border-b border-hairline">
+    <div class="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16">
+      <div class="max-w-2xl">
+        <p class="font-mono text-xs font-medium uppercase tracking-wider text-mute">
+          NAMIKO · Fiction &amp; Worldbuilding
+        </p>
+        <h1 class="mt-3 text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">
+          Fantasy Japanese Name Generator
+        </h1>
+        <p class="mt-3 text-base leading-relaxed text-body">
+          Create evocative, Japanese-inspired character names for anime, tabletop RPGs, video games, and fantasy fiction.
+        </p>
+      </div>
+
+      <div class="mt-8">
+        <FantasyGenerator client:load />
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-canvas">
+    <div class="mx-auto max-w-[1200px] px-4 py-14 sm:px-6">
+      <div class="max-w-3xl space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-ink">
+          Authentic names vs. fictional Japanese-inspired names
+        </h2>
+        <p class="text-sm leading-relaxed text-body">
+          NAMIKO keeps real-world Japanese names strictly separate from fictional creations. If you are looking for historically grounded or everyday Japanese names, use the <a href="/" class="text-link hover:underline">main Japanese Name Generator</a> or the <a href="/japanese-name-meanings/" class="text-link hover:underline">Name Meaning Explorer</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

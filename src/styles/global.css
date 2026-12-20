@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --color-canvas: #f4f4f5;
+  --color-canvas-elevated: #ffffff;
+  --color-hairline: #dcdce0;
+  --color-hairline-soft: #eaecef;
+  --color-ink: #171717;
+  --color-body: #404045;
+  --color-mute: #6b6b73;
+  --color-faint: #8f8f98;
+  --color-primary: #171717;
+  --color-on-primary: #ffffff;
+  --color-link: #0070f3;
+  --color-link-deep: #0761d1;
+  --color-link-soft: #d3e5ff;
+  --color-error: #ee0000;
+  --color-error-deep: #c50000;
+  --color-warning: #f5a623;
+  --color-warning-soft: #ffefcf;
+  --color-warning-deep: #ab570a;
+}
+
+.dark {
+  --color-canvas: #0a0a0a;
+  --color-canvas-elevated: #141414;
+  --color-hairline: #262626;
+  --color-hairline-soft: #1b1b1b;
+  --color-ink: #ededed;
+  --color-body: #a1a1a1;
+  --color-mute: #737373;
+  --color-faint: #525252;
+  --color-primary: #ededed;
+  --color-on-primary: #0a0a0a;
+  --color-link: #3291ff;
+  --color-link-deep: #52a8ff;
+  --color-link-soft: #102a4c;
+  --color-error: #ff4d4d;
+  --color-error-deep: #ff6b6b;
+  --color-warning: #f5a623;
+  --color-warning-soft: #332200;
+  --color-warning-deep: #fbbf24;
+}
+
+@theme inline {
+  --color-canvas: var(--color-canvas);
+  --color-canvas-elevated: var(--color-canvas-elevated);
+  --color-hairline: var(--color-hairline);
+  --color-hairline-soft: var(--color-hairline-soft);
+  --color-ink: var(--color-ink);
+  --color-body: var(--color-body);
+  --color-mute: var(--color-mute);
+  --color-faint: var(--color-faint);
+  --color-primary: var(--color-primary);
+  --color-on-primary: var(--color-on-primary);
+  --color-link: var(--color-link);
+  --color-link-deep: var(--color-link-deep);
+  --color-link-soft: var(--color-link-soft);
+  --color-error: var(--color-error);
+  --color-error-deep: var(--color-error-deep);
+  --color-warning: var(--color-warning);
+  --color-warning-soft: var(--color-warning-soft);
+  --color-warning-deep: var(--color-warning-deep);
+
+  --font-sans: "Geist", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+}
+
+/* Hero multi-stop mesh gradient from DESIGN.md */
+.hero-mesh {
+  background:
+    radial-gradient(ellipse 55% 45% at 15% 15%, rgba(0, 124, 240, 0.14), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 85% 20%, rgba(121, 40, 202, 0.13), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 50% 5%, rgba(0, 223, 216, 0.12), transparent 65%),
+    radial-gradient(ellipse 40% 40% at 75% 45%, rgba(255, 0, 128, 0.08), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 25% 50%, rgba(249, 203, 40, 0.08), transparent 70%);
+}
+
+.dark .hero-mesh {
+  background:
+    radial-gradient(ellipse 55% 45% at 15% 15%, rgba(0, 124, 240, 0.22), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 85% 20%, rgba(121, 40, 202, 0.2), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 50% 5%, rgba(0, 223, 216, 0.14), transparent 65%),
+    radial-gradient(ellipse 40% 40% at 75% 45%, rgba(255, 0, 128, 0.12), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 25% 50%, rgba(249, 203, 40, 0.1), transparent 70%);
+}
+
+.whisper-shadow {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.dark .whisper-shadow {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
