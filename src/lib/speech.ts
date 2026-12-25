@@ -16,6 +16,10 @@ let currentState: SpeechState = {
 
 const listeners = new Set<Listener>();
 let voicesLoaded = false;
+let cachedJapaneseVoice: SpeechSynthesisVoice | null = null;
+let playbackSeq = 0;
+// Keep a strong reference to the active utterance to prevent premature GC in Safari/WebKit
+let activeUtterance: SpeechSynthesisUtterance | null = null;
 
 function notify() {
   for (const listener of listeners) {
@@ -39,38 +43,68 @@ export function isSpeechSupported(): boolean {
   );
 }
 
-export function getJapaneseVoice(): SpeechSynthesisVoice | null {
-  if (!isSpeechSupported()) return null;
-  const voices = window.speechSynthesis.getVoices();
+function selectPreferredJapaneseVoice(
+  voices: SpeechSynthesisVoice[]
+): SpeechSynthesisVoice | null {
   if (!voices.length) return null;
 
-  // Prefer exact ja-JP voice, then any ja* voice
-  const exact = voices.find((v) => v.lang.toLowerCase() === 'ja-jp');
-  if (exact) return exact;
-  const prefix = voices.find((v) => v.lang.toLowerCase().startsWith('ja'));
-  return prefix ?? null;
+  // Prefer local ja-JP, then any ja-JP, then local ja*, then any ja*
+  const jaJpVoices = voices.filter((v) => v.lang.toLowerCase() === 'ja-jp');
+  if (jaJpVoices.length > 0) {
+    return jaJpVoices.find((v) => v.localService) ?? jaJpVoices[0];
+  }
+
+  const jaVoices = voices.filter((v) => v.lang.toLowerCase().startsWith('ja'));
+  if (jaVoices.length > 0) {
+    return jaVoices.find((v) => v.localService) ?? jaVoices[0];
+  }
+
+  return null;
+}
+
+function refreshVoices(): SpeechSynthesisVoice | null {
+  if (!isSpeechSupported()) return null;
+  const voices = window.speechSynthesis.getVoices();
+  if (voices.length > 0) {
+    voicesLoaded = true;
+    cachedJapaneseVoice = selectPreferredJapaneseVoice(voices);
+  }
+  return cachedJapaneseVoice;
+}
+
+export function getJapaneseVoice(): SpeechSynthesisVoice | null {
+  if (cachedJapaneseVoice) return cachedJapaneseVoice;
+  return refreshVoices();
 }
 
 export function hasCheckedVoicesAndMissingJapanese(): boolean {
   if (!isSpeechSupported()) return true;
-  const voices = window.speechSynthesis.getVoices();
-  if (voices.length === 0) {
-    // Voices haven't loaded yet or browser doesn't expose list beforehand
+  const voice = getJapaneseVoice();
+  if (!voicesLoaded) {
+    // Voices haven't populated yet or browser loads them lazily on speak()
     return false;
   }
-  voicesLoaded = true;
-  return getJapaneseVoice() === null;
+  return voice === null;
 }
 
-if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-  window.speechSynthesis.addEventListener?.('voiceschanged', () => {
-    voicesLoaded = true;
+// Eagerly initialize voice discovery on module/page load
+if (isSpeechSupported()) {
+  refreshVoices();
+  const handleVoicesChanged = () => {
+    refreshVoices();
     notify();
-  });
+  };
+  if (typeof window.speechSynthesis.addEventListener === 'function') {
+    window.speechSynthesis.addEventListener('voiceschanged', handleVoicesChanged);
+  } else {
+    window.speechSynthesis.onvoiceschanged = handleVoicesChanged;
+  }
 }
 
 export function stopPronunciation(): void {
-  if (isSpeechSupported()) {
+  playbackSeq += 1;
+  activeUtterance = null;
+  if (isSpeechSupported() && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
     window.speechSynthesis.cancel();
   }
   currentState = {
@@ -103,19 +137,26 @@ export function speakJapaneseName(id: string, reading: string): void {
     return;
   }
 
-  // If clicking the currently playing item, stop it (toggle behavior)
+  // Toggle off if clicking the currently playing item
   if (currentState.activeId === id && currentState.status === 'playing') {
     stopPronunciation();
     return;
   }
 
-  // Always cancel any active or queued utterances before starting a new one
-  window.speechSynthesis.cancel();
+  const seq = ++playbackSeq;
+  const synth = window.speechSynthesis;
 
-  const voices = window.speechSynthesis.getVoices();
+  // Only cancel when actually speaking or queued to avoid unnecessary engine reset delay
+  if (synth.speaking || synth.pending) {
+    synth.cancel();
+  }
+  if (synth.paused) {
+    synth.resume();
+  }
+
   const jaVoice = getJapaneseVoice();
-
-  if ((voicesLoaded || voices.length > 0) && !jaVoice) {
+  if (voicesLoaded && !jaVoice) {
+    activeUtterance = null;
     currentState = {
       activeId: id,
       status: 'no-voice',
@@ -134,6 +175,7 @@ export function speakJapaneseName(id: string, reading: string): void {
     utterance.voice = jaVoice;
   }
 
+  activeUtterance = utterance;
   currentState = {
     activeId: id,
     status: 'playing',
@@ -142,40 +184,43 @@ export function speakJapaneseName(id: string, reading: string): void {
   notify();
 
   utterance.onend = () => {
-    if (currentState.activeId === id) {
-      currentState = {
-        activeId: null,
-        status: 'idle',
-        message: null,
-      };
-      notify();
-    }
+    if (playbackSeq !== seq) return;
+    activeUtterance = null;
+    currentState = {
+      activeId: null,
+      status: 'idle',
+      message: null,
+    };
+    notify();
   };
 
   utterance.onerror = (event) => {
+    if (playbackSeq !== seq) return;
     // 'interrupted' or 'canceled' happens when switching cards; not an error
     if (event.error === 'interrupted' || event.error === 'canceled') {
       return;
     }
-    if (currentState.activeId === id) {
-      currentState = {
-        activeId: id,
-        status: 'error',
-        message:
-          'Unable to play Japanese audio on this device. Please use the written Hiragana and Romaji pronunciation.',
-      };
-      notify();
-    }
-  };
-
-  try {
-    window.speechSynthesis.speak(utterance);
-  } catch {
+    activeUtterance = null;
     currentState = {
       activeId: id,
       status: 'error',
-      message: 'Speech playback failed in this browser.',
+      message:
+        'Unable to play Japanese audio on this device. Please use the written Hiragana and Romaji pronunciation.',
     };
     notify();
+  };
+
+  try {
+    synth.speak(utterance);
+  } catch {
+    if (playbackSeq === seq) {
+      activeUtterance = null;
+      currentState = {
+        activeId: id,
+        status: 'error',
+        message: 'Speech playback failed in this browser.',
+      };
+      notify();
+    }
   }
 }
