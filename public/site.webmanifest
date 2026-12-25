@@ -1,6 +1,6 @@
 {
-  "name": "NAMIKO Japanese Name Generator",
-  "short_name": "NAMIKO",
+  "name": "NamiNames",
+  "short_name": "NamiNames",
   "description": "Generate authentic Japanese names with verified Kanji, Hiragana readings, Romaji, English meanings, and audio pronunciation.",
   "start_url": "/",
   "display": "standalone",

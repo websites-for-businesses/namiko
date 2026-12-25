@@ -19,11 +19,11 @@ const {
   canonicalPath = Astro.url.pathname,
   noindex = false,
   imagePath = '/og-image.png',
-  imageAlt = 'NAMIKO Japanese Name Generator brand emblem',
+  imageAlt = 'NamiNames Japanese Name Generator brand emblem',
   structuredData,
 } = Astro.props;
 
-const siteOrigin = 'https://namiko.com';
+const siteOrigin = 'https://naminames.com';
 const canonicalUrl = new URL(canonicalPath, siteOrigin).toString();
 const imageUrl = new URL(imagePath, siteOrigin).toString();
 const ldJsonList = Array.isArray(structuredData)
@@ -42,6 +42,19 @@ const ldJsonList = Array.isArray(structuredData)
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {!noindex && (
+      <script is:inline>
+        (function () {
+          var host = window.location.hostname;
+          if (host && host !== 'naminames.com' && host !== 'www.naminames.com' && host.endsWith('.pages.dev')) {
+            var meta = document.createElement('meta');
+            meta.name = 'robots';
+            meta.content = 'noindex, nofollow';
+            document.head.appendChild(meta);
+          }
+        })();
+      </script>
+    )}
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <!-- Favicons -->
@@ -52,7 +65,7 @@ const ldJsonList = Array.isArray(structuredData)
     <meta name="theme-color" content="#171717" />
 
     <!-- Open Graph -->
-    <meta property="og:site_name" content="NAMIKO" />
+    <meta property="og:site_name" content="NamiNames" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

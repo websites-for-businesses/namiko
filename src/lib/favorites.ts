@@ -72,7 +72,7 @@ export function exportFavoritesAsJson(items: SavedFavorite[]): void {
   const blob = new Blob([JSON.stringify(items, null, 2)], {
     type: 'application/json;charset=utf-8',
   });
-  triggerDownload(blob, `namiko-favorites-${new Date().toISOString().slice(0, 10)}.json`);
+  triggerDownload(blob, `naminames-favorites-${new Date().toISOString().slice(0, 10)}.json`);
 }
 
 export function exportFavoritesAsCsv(items: SavedFavorite[]): void {
@@ -93,7 +93,7 @@ export function exportFavoritesAsCsv(items: SavedFavorite[]): void {
   );
   const csv = [headers.join(','), ...rows].join('\n');
   const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
-  triggerDownload(blob, `namiko-favorites-${new Date().toISOString().slice(0, 10)}.csv`);
+  triggerDownload(blob, `naminames-favorites-${new Date().toISOString().slice(0, 10)}.csv`);
 }
 
 function triggerDownload(blob: Blob, filename: string): void {

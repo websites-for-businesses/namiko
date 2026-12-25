@@ -267,7 +267,7 @@ export function analyzeNameMeaning(rawInput: string): MeaningAnalysisResult | nu
       culturalInterpretation,
       honestyNote: hasExact
         ? 'Japanese Kanji can sometimes have alternative readings depending on family tradition. The reading shown above is verified for this name entry.'
-        : 'Without a verified reading record, NAMIKO does not invent a definitive pronunciation or fabricated meaning.',
+        : 'Without a verified reading record, NamiNames does not invent a definitive pronunciation or fabricated meaning.',
     };
   }
 
@@ -319,6 +319,6 @@ export function analyzeNameMeaning(rawInput: string): MeaningAnalysisResult | nu
     culturalInterpretation:
       'Mixed scripts or symbols cannot be reliably analyzed as a single Japanese or English name.',
     honestyNote:
-      'NAMIKO avoids guessing when an input mixes scripts or contains unsupported characters.',
+      'NamiNames avoids guessing when an input mixes scripts or contains unsupported characters.',
   };
 }

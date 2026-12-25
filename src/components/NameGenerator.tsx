@@ -364,7 +364,7 @@ export default function NameGenerator() {
           class="rounded-[10px] border border-hairline bg-canvas-elevated px-4 py-3 text-sm text-body whisper-shadow"
         >
           Showing all <strong class="text-ink">{totalAvailable}</strong> verified{' '}
-          {totalAvailable === 1 ? 'record' : 'records'} matching your selected filters (you requested {count}). NAMIKO never fabricates names to fill missing slots.
+          {totalAvailable === 1 ? 'record' : 'records'} matching your selected filters (you requested {count}). NamiNames never fabricates names to fill missing slots.
         </div>
       )}
 
@@ -373,7 +373,7 @@ export default function NameGenerator() {
         <div class="rounded-[12px] border border-hairline bg-canvas-elevated p-8 text-center whisper-shadow">
           <p class="text-base font-semibold text-ink">No verified matches for that exact combination</p>
           <p class="mt-1.5 text-sm text-body">
-            NAMIKO only displays authentic Japanese names from our verified dataset rather than fabricating combinations. Try switching Name Length to "Any" or choosing another style.
+            NamiNames only displays authentic Japanese names from our verified dataset rather than fabricating combinations. Try switching Name Length to "Any" or choosing another style.
           </p>
           <button
             type="button"

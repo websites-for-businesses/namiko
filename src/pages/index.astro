@@ -4,14 +4,14 @@ import NameGenerator from '../components/NameGenerator';
 
 const faqs = [
   {
-    question: 'How does the NAMIKO Japanese name generator work?',
+    question: 'How does the NamiNames Japanese name generator work?',
     answer:
-      'NAMIKO filters a curated dataset of authentic Japanese given names and surnames by gender, name type, naming style, and length. Every entry pairs verified Kanji with its exact Hiragana reading, Hepburn Romaji, English meaning, and browser-based Japanese audio pronunciation.',
+      'NamiNames filters a curated dataset of authentic Japanese given names and surnames by gender, name type, naming style, and length. Every entry pairs verified Kanji with its exact Hiragana reading, Hepburn Romaji, English meaning, and browser-based Japanese audio pronunciation.',
   },
   {
     question: 'Why are full Japanese names displayed with the surname first?',
     answer:
-      'In Japanese, family names (surnames) come before given names—for example, Sato Yui (佐藤 結衣) rather than Yui Sato. NAMIKO preserves this authentic order and labels each part clearly so English-speaking visitors can read and pronounce full names accurately.',
+      'In Japanese, family names (surnames) come before given names—for example, Sato Yui (佐藤 結衣) rather than Yui Sato. NamiNames preserves this authentic order and labels each part clearly so English-speaking visitors can read and pronounce full names accurately.',
   },
   {
     question: 'What is the difference between Kanji, Hiragana, and Romaji?',
@@ -26,12 +26,12 @@ const faqs = [
   {
     question: 'How does the audio pronunciation button work?',
     answer:
-      'When you click Listen on any name card, NAMIKO uses your browser’s built-in Speech Synthesis API with the ja-JP locale and the verified Hiragana reading from our dataset. If your browser or operating system does not have a Japanese voice installed, NAMIKO lets you know and provides the written Hiragana and Romaji guide.',
+      'When you click Listen on any name card, NamiNames uses your browser’s built-in Speech Synthesis API with the ja-JP locale and the verified Hiragana reading from our dataset. If your browser or operating system does not have a Japanese voice installed, NamiNames lets you know and provides the written Hiragana and Romaji guide.',
   },
   {
     question: 'Are my saved favorite names stored privately?',
     answer:
-      'Yes. NAMIKO does not require an account or login. Your favorites and theme preference are saved locally in your browser’s localStorage and never leave your device.',
+      'Yes. NamiNames does not require an account or login. Your favorites and theme preference are saved locally in your browser’s localStorage and never leave your device.',
   },
 ];
 
@@ -51,8 +51,8 @@ const faqSchema = {
 const webAppSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
-  name: 'NAMIKO Japanese Name Generator',
-  url: 'https://namiko.com/',
+  name: 'NamiNames Japanese Name Generator',
+  url: 'https://naminames.com/',
   applicationCategory: 'UtilityApplication',
   operatingSystem: 'Any',
   description:
@@ -61,7 +61,7 @@ const webAppSchema = {
 ---
 
 <BaseLayout
-  title="Japanese Name Generator with Meanings & Audio | NAMIKO"
+  title="Japanese Name Generator with Meanings & Audio | NamiNames"
   description="Free Japanese name generator with meanings and audio. Generate random female, male, and unisex Japanese names with authentic Kanji, Hiragana, and Romaji."
   canonicalPath="/"
   structuredData={[webAppSchema, faqSchema]}
@@ -72,13 +72,13 @@ const webAppSchema = {
       <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div class="max-w-2xl">
           <p class="font-mono text-xs font-medium uppercase tracking-wider text-mute">
-            NAMIKO · 日本の名前
+            NamiNames · 日本の名前
           </p>
           <h1 class="mt-3 text-4xl font-semibold tracking-[-0.04em] text-ink sm:text-5xl sm:leading-[1.05]">
             Japanese Name Generator
           </h1>
           <p class="mt-4 text-base leading-relaxed text-body sm:text-lg">
-            Discover your Japanese name with NAMIKO. Generate random female, male, and unisex Japanese names with verified Kanji, exact Hiragana readings, English meanings, and spoken audio pronunciation.
+            Discover your Japanese name with NamiNames. Generate random female, male, and unisex Japanese names with verified Kanji, exact Hiragana readings, English meanings, and spoken audio pronunciation.
           </p>
         </div>
       </div>
@@ -173,11 +173,11 @@ const webAppSchema = {
     </div>
   </section>
 
-  <!-- Other NAMIKO Tools -->
+  <!-- Other NamiNames Tools -->
   <section class="border-b border-hairline bg-canvas">
     <div class="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 sm:py-20">
       <p class="font-mono text-xs font-medium uppercase tracking-wider text-mute">
-        NAMIKO Suite
+        NamiNames Suite
       </p>
       <h2 class="mt-2 text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-3xl">
         More tools for Japanese name discovery
@@ -269,14 +269,14 @@ const webAppSchema = {
             <div class="space-y-2.5">
               <h3 class="text-lg font-semibold text-ink">What a Japanese Name Generator Does</h3>
               <p>
-                A Japanese name generator helps writers, language learners, gamers, and curious visitors discover authentic Japanese names without needing to read Japanese first. Instead of pulling random syllables or combining unrelated characters, a reliable Japanese name generator with meanings pairs each name’s Kanji spelling with its verified phonetic reading, Hepburn Romaji, and an accurate English explanation. On NAMIKO, you can use our random Japanese name generator to explore real given names, traditional family surnames, or complete full names in seconds—complete with browser-based Japanese audio pronunciation.
+                A Japanese name generator helps writers, language learners, gamers, and curious visitors discover authentic Japanese names without needing to read Japanese first. Instead of pulling random syllables or combining unrelated characters, a reliable Japanese name generator with meanings pairs each name’s Kanji spelling with its verified phonetic reading, Hepburn Romaji, and an accurate English explanation. On NamiNames, you can use our random Japanese name generator to explore real given names, traditional family surnames, or complete full names in seconds—complete with browser-based Japanese audio pronunciation.
               </p>
             </div>
 
             <div class="space-y-2.5">
               <h3 class="text-lg font-semibold text-ink">How Japanese Names Work: First Names, Surnames, and Full Names</h3>
               <p>
-                In Japan, names follow a surname-first structure. A full name consists of a family name (<em>myoji</em> or <em>sei</em>) followed by a given name (<em>namae</em>)—for example, <strong>Sato Yui</strong> (佐藤 結衣) or <strong>Tanaka Haruto</strong> (田中 陽翔). Unlike Western naming conventions, Japanese names do not normally include middle names. When English speakers reverse the order to "Given Name + Surname," it is usually only for international contexts. NAMIKO displays full names in authentic surname-first order and labels each part so you can easily tell the family name apart from the given name.
+                In Japan, names follow a surname-first structure. A full name consists of a family name (<em>myoji</em> or <em>sei</em>) followed by a given name (<em>namae</em>)—for example, <strong>Sato Yui</strong> (佐藤 結衣) or <strong>Tanaka Haruto</strong> (田中 陽翔). Unlike Western naming conventions, Japanese names do not normally include middle names. When English speakers reverse the order to "Given Name + Surname," it is usually only for international contexts. NamiNames displays full names in authentic surname-first order and labels each part so you can easily tell the family name apart from the given name.
               </p>
               <p>
                 Japanese surnames frequently come from geography, nature, and historical clans—such as <em>Yamamoto</em> (base of the mountain), <em>Kobayashi</em> (small forest), or <em>Shimizu</em> (clear water). Given names, on the other hand, are chosen individually by parents to express hopes, seasonal imagery, or personal virtues.
@@ -303,11 +303,11 @@ const webAppSchema = {
             <div class="space-y-2.5">
               <h3 class="text-lg font-semibold text-ink">Kanji, Hiragana, Katakana, and Romaji Explained</h3>
               <p>
-                Understanding the four writing systems you will see across NAMIKO makes every result much clearer:
+                Understanding the four writing systems you will see across NamiNames makes every result much clearer:
               </p>
               <ul class="list-disc pl-5 space-y-1.5">
                 <li><strong>Kanji (漢字):</strong> Logographic characters that carry the core meaning of a Japanese name. Because one Kanji can have multiple pronunciations—including specialized name readings called <em>nanori</em>—the Kanji alone does not always tell you how a name is spoken.</li>
-                <li><strong>Hiragana (ひらがな):</strong> A phonetic syllabary used to write the exact intended reading of a Kanji name. NAMIKO passes this verified Hiragana reading to your browser’s speech engine for accurate pronunciation.</li>
+                <li><strong>Hiragana (ひらがな):</strong> A phonetic syllabary used to write the exact intended reading of a Kanji name. NamiNames passes this verified Hiragana reading to your browser’s speech engine for accurate pronunciation.</li>
                 <li><strong>Katakana (カタカナ):</strong> A second phonetic syllabary used primarily for foreign names and loanwords. If you want to see how your English name is written in Japanese, use our <a href="/japanese-name-converter/" class="text-link hover:underline">Japanese Name Converter</a>.</li>
                 <li><strong>Romaji:</strong> Latin-alphabet spelling (Hepburn romanization) that helps English speakers read and pronounce Japanese sounds.</li>
               </ul>
@@ -321,23 +321,23 @@ const webAppSchema = {
             </div>
 
             <div class="space-y-2.5">
-              <h3 class="text-lg font-semibold text-ink">How to Use NAMIKO to Generate Random Japanese Names with Meanings</h3>
+              <h3 class="text-lg font-semibold text-ink">How to Use NamiNames to Generate Random Japanese Names with Meanings</h3>
               <p>
-                Using NAMIKO takes only a few seconds. At the top of this page, choose <strong>Female</strong>, <strong>Male</strong>, or <strong>Unisex</strong>, pick whether you want a <strong>First</strong> name, <strong>Last</strong> name, or <strong>Full</strong> name, and select a naming style and length. Choose 1, 5, or 10 results and click <strong>Generate Names</strong>. On any card, you can click <strong>Listen</strong> to hear the Japanese pronunciation, <strong>Copy</strong> to copy the formatted text, or click the heart icon to save it to your <a href="/favorites/" class="text-link hover:underline">Favorites</a> list in your browser.
+                Using NamiNames takes only a few seconds. At the top of this page, choose <strong>Female</strong>, <strong>Male</strong>, or <strong>Unisex</strong>, pick whether you want a <strong>First</strong> name, <strong>Last</strong> name, or <strong>Full</strong> name, and select a naming style and length. Choose 1, 5, or 10 results and click <strong>Generate Names</strong>. On any card, you can click <strong>Listen</strong> to hear the Japanese pronunciation, <strong>Copy</strong> to copy the formatted text, or click the heart icon to save it to your <a href="/favorites/" class="text-link hover:underline">Favorites</a> list in your browser.
               </p>
             </div>
 
             <div class="space-y-2.5">
               <h3 class="text-lg font-semibold text-ink">Authentic Japanese Names vs. Fantasy &amp; Fictional Names</h3>
               <p>
-                Real-world Japanese names follow established linguistic and cultural conventions, whereas anime, video games, and fantasy novels often blend Japanese-inspired sounds with dramatic titles or Katakana motifs. NAMIKO keeps these two worlds strictly separate. When you want realistic names for cultural learning or grounded characters, stay on the main generator. When you are building a sci-fi pilot, mystic, or RPG hero, visit our <a href="/fantasy-japanese-name-generator/" class="text-link hover:underline">Fantasy Japanese Name Generator</a>, where fictional creations are clearly labeled.
+                Real-world Japanese names follow established linguistic and cultural conventions, whereas anime, video games, and fantasy novels often blend Japanese-inspired sounds with dramatic titles or Katakana motifs. NamiNames keeps these two worlds strictly separate. When you want realistic names for cultural learning or grounded characters, stay on the main generator. When you are building a sci-fi pilot, mystic, or RPG hero, visit our <a href="/fantasy-japanese-name-generator/" class="text-link hover:underline">Fantasy Japanese Name Generator</a>, where fictional creations are clearly labeled.
               </p>
             </div>
 
             <div class="space-y-2.5">
               <h3 class="text-lg font-semibold text-ink">Common Questions About Japanese Names</h3>
               <p>
-                Visitors often ask whether English names have direct Kanji translations. They do not—foreign names are written phonetically in Katakana, and any Kanji versions are creative <em>ateji</em> approximations. Another common question is whether you need an account to save names on NAMIKO: you do not. All saved favorites and theme preferences stay privately in your browser’s local storage, and you can export them anytime as JSON or CSV.
+                Visitors often ask whether English names have direct Kanji translations. They do not—foreign names are written phonetically in Katakana, and any Kanji versions are creative <em>ateji</em> approximations. Another common question is whether you need an account to save names on NamiNames: you do not. All saved favorites and theme preferences stay privately in your browser’s local storage, and you can export them anytime as JSON or CSV.
               </p>
             </div>
           </div>
