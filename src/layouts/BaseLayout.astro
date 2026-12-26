@@ -107,6 +107,13 @@ const ldJsonList = Array.isArray(structuredData)
       })();
     </script>
 
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-NWPDBWZW"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+
     {ldJsonList.map((schema) => (
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     ))}
